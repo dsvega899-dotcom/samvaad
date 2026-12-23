@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Samvaad">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <style>.prose :target,.prose h2[id],.prose h3[id]{scroll-margin-top:96px}
 /* the sticky contents list can grow taller than the screen on long chapters;
    without this the last entries are unreachable */
@@ -29,7 +29,6 @@
     <a href="#home" data-nav="home">Home</a>
     <a href="#history-12" data-nav="h12">History XII</a>
     <a href="#sociology-12" data-nav="s12">Sociology XII</a>
-    <a href="#desk" data-nav="desk">Teacher’s desk</a>
   </nav>
 </header>
 
@@ -271,142 +270,6 @@
       '</div>';
   }
 
-  /* ---------------- teacher's desk ---------------- */
-  var DESK_WA = '';   // WhatsApp number in full international form, digits only, e.g. 9198XXXXXXXX
-  var DESK_KINDS = [
-    ['add',    'Add something',    'more questions, a missing topic, extra practice'],
-    ['fix',    'Fix a mistake',    'a wrong fact, a typo, a wrong answer'],
-    ['remove', 'Take something out', 'something that should not be there'],
-    ['other',  'Something else',   'anything that does not fit above']
-  ];
-  function deskPage(){
-    var opts = DESK_KINDS.map(function(k){
-      return '<label class="dk-opt"><input type="radio" name="dkind" value="'+k[0]+'"'+(k[0]==='add'?' checked':'')+'>'+
-        '<span><b>'+esc(k[1])+'</b><small>'+esc(k[2])+'</small></span></label>';
-    }).join('');
-    var subj = Object.keys(DATA).map(function(k){
-      return '<option value="'+esc(k)+'">'+esc(DATA[k].cls)+' '+esc(DATA[k].name)+'</option>';
-    }).join('');
-    return '<div class="wrap sp-body" style="--c:#36e2ff">'+
-      '<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span>Teacher\u2019s desk</span></nav>'+
-      '<h1 class="ch-title">\ud83e\udea7 Teacher\u2019s desk</h1>'+
-      '<p class="lede">Ask for anything to be added, corrected or taken off the site. '+
-      'Fill this in and it writes the request out properly for you to send across.</p>'+
-      '<div class="sheet"><div class="prose">'+
-        '<form id="dkForm" class="dk-form" onsubmit="return false">'+
-          '<fieldset class="dk-kinds"><legend>What do you need?</legend>'+opts+'</fieldset>'+
-          '<label class="dk-field"><span>Which subject?</span><select id="dkSubj">'+subj+'<option value="">Not sure / whole site</option></select></label>'+
-          '<label class="dk-field"><span>Which chapter? <em>(leave blank if it is not about one chapter)</em></span>'+
-            '<input id="dkCh" type="text" maxlength="90" placeholder="e.g. Bhakti-Sufi Traditions" autocomplete="off"></label>'+
-          '<label class="dk-field"><span>Tell me what you need</span>'+
-            '<textarea id="dkText" rows="5" maxlength="900" placeholder="e.g. Please add more 8-mark questions on the Sufi silsilas."></textarea></label>'+
-          '<button type="button" class="btn dk-send" id="dkSend">Send request</button>'+
-          '<p class="dk-msg" id="dkMsg" role="status"></p>'+
-        '</form>'+
-      '</div></div>'+
-      '<div id="dkList"></div>'+
-      '<div class="dk-modal" id="dkModal" hidden role="dialog" aria-modal="true" aria-labelledby="dkModalH">'+
-        '<div class="dk-modal-card">'+
-          '<div class="dk-tick" id="dkTick" aria-hidden="true">\u2713</div>'+
-          '<h2 id="dkModalH">Request ready</h2>'+
-          '<p class="dk-modal-sub" id="dkModalSub">One tap and it reaches me.</p>'+
-          '<textarea id="dkOut" rows="7" readonly aria-label="Your request"></textarea>'+
-          '<div class="dk-modal-btns">'+
-            '<button type="button" class="btn dk-go" id="dkGo">Send it</button>'+
-            '<button type="button" class="btn dk-ghost" id="dkCopy">Copy instead</button>'+
-          '</div>'+
-          '<button type="button" class="dk-close" id="dkClose" aria-label="Close">Close</button>'+
-        '</div>'+
-      '</div>'+
-      '</div>';
-  }
-
-  function deskWire(){
-    // the page container is animated, and a transformed ancestor makes position:fixed
-    // anchor to it instead of the window - so the popup has to live on <body>.
-    var mainEl = document.getElementById('main');
-    Array.prototype.slice.call(document.querySelectorAll('.dk-modal')).forEach(function(m){
-      if (m.parentNode === document.body) document.body.removeChild(m);
-    });
-    var movable = mainEl ? mainEl.querySelector('.dk-modal') : null;
-    if (movable) document.body.appendChild(movable);
-
-    var msg    = document.getElementById('dkMsg'),
-        modal  = movable || document.getElementById('dkModal'),
-        head   = document.getElementById('dkModalH'),
-        sub    = document.getElementById('dkModalSub'),
-        out    = document.getElementById('dkOut'),
-        go     = document.getElementById('dkGo'),
-        copy   = document.getElementById('dkCopy'),
-        tick   = document.getElementById('dkTick'),
-        list   = document.getElementById('dkList'),
-        lastFocus = null;
-    if (list) list.innerHTML = '';
-
-    function build(){
-      var kindEl = document.querySelector('input[name="dkind"]:checked'), kindLabel = '';
-      DESK_KINDS.forEach(function(k){ if (kindEl && k[0] === kindEl.value) kindLabel = k[1]; });
-      var sel = document.getElementById('dkSubj');
-      return 'SAMVAAD REQUEST\n' + kindLabel + '\n' +
-        'Subject: ' + (sel.options[sel.selectedIndex].text || '\u2014') + '\n' +
-        'Chapter: ' + (document.getElementById('dkCh').value.trim() || '\u2014') + '\n\n' +
-        document.getElementById('dkText').value.trim();
-    }
-    function open(){
-      modal.hidden = false;
-      document.body.style.overflow = 'hidden';
-      tick.className = 'dk-tick';
-      (DESK_WA ? go : copy).focus();
-    }
-    function close(){
-      modal.hidden = true;
-      document.body.style.overflow = '';
-      if (lastFocus) lastFocus.focus();
-    }
-    function done(title, line){
-      head.textContent = title;
-      sub.textContent = line;
-      tick.className = 'dk-tick is-on';
-      go.hidden = true; copy.hidden = true;
-    }
-
-    document.getElementById('dkSend').addEventListener('click', function(){
-      if (!document.getElementById('dkText').value.trim()){
-        msg.textContent = 'Please write what you need first.'; return;
-      }
-      msg.textContent = '';
-      lastFocus = this;
-      out.value = build();
-      go.hidden = !DESK_WA; copy.hidden = false;
-      head.textContent = 'Request ready';
-      sub.textContent  = DESK_WA ? 'One tap and it reaches me.'
-                                 : 'Copy this and send it to me \u2014 then it is on its way.';
-      go.textContent = 'Send it';
-      copy.textContent = DESK_WA ? 'Copy instead' : 'Copy';
-      open();
-    });
-
-    go.addEventListener('click', function(){
-      if (!DESK_WA) return;
-      window.open('https://wa.me/' + DESK_WA + '?text=' + encodeURIComponent(out.value), '_blank', 'noopener');
-      done('Sent \u2713', 'It is with me now. I will make the change and you will see it on the site \u2014 usually by the next day.');
-    });
-
-    copy.addEventListener('click', function(){
-      out.focus(); out.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
-      if (ok) done('Copied \u2713', 'Now paste it to me in a message. Once it reaches me I will make the change \u2014 usually by the next day.');
-      else { sub.textContent = 'Select the text above and copy it, then send it to me.'; }
-    });
-
-    document.getElementById('dkClose').addEventListener('click', close);
-    modal.addEventListener('click', function(e){ if (e.target === modal) close(); });
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape' && !modal.hidden) close();
-    });
-  }
-
   /* ---------------- chapter ---------------- */
   function chapter(key, n){
     var s = DATA[key], rec = flat(key)[n-1];
@@ -467,13 +330,6 @@
   function render(){
     if (!DATA) return;
     var h = location.hash.replace(/^#/,'') || 'home';
-    if (h === 'desk'){
-      document.body.className = 'is-chapter';
-      main.innerHTML = deskPage();
-      deskWire();
-      window.scrollTo(0,0);
-      return;
-    }
     var sm = h.match(/^(.*)-sec-([a-z]+)$/);
     if (sm && DATA[sm[1]] && secByKey(sm[2])){
       document.body.className = 'is-chapter';
