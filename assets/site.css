@@ -1770,8 +1770,10 @@ body.is-dhome:has(.th-school) main,body.is-dhome:has(.th-upsc) main,body.is-dhom
 .dk-card-t{margin:0 0 7px;font:400 14.5px/1.55 var(--ui);color:var(--ink);white-space:pre-wrap}
 .dk-card-f{margin:0;font:400 12.5px/1.4 var(--ui);color:var(--soft)}
 
-.dk-out{margin-top:20px;display:grid;gap:12px;justify-items:start}
-.dk-out textarea{font:400 13.5px/1.6 ui-monospace,monospace}
+.dk-out{margin-top:4px;display:grid;gap:12px}
+.dk-out .dk-field{width:100%}
+.dk-out textarea{width:100%;font:400 13.5px/1.6 ui-monospace,monospace}
+.dk-out .dk-copy{justify-self:start}
 
 /* ---- book headings centred (Part I/II/III, Sociology books) ---- */
 .ch-head.bk-head{justify-content:center;margin-bottom:22px}

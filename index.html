@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Samvaad">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <style>.prose :target,.prose h2[id],.prose h3[id]{scroll-margin-top:96px}
 /* the sticky contents list can grow taller than the screen on long chapters;
    without this the last entries are unreachable */
@@ -301,9 +301,10 @@
             '<textarea id="dkText" rows="5" maxlength="900" placeholder="e.g. Please add more 8-mark questions on the Sufi silsilas."></textarea></label>'+
           '<button type="button" class="btn dk-send" id="dkSend">Send request</button>'+
           '<p class="dk-msg" id="dkMsg" role="status"></p>'+
+          '<div class="dk-out" hidden><label class="dk-field"><span>Your request \u2014 copy this and send it</span>'+'<textarea id="dkOut" rows="8" readonly></textarea></label>'+'<button type="button" class="btn dk-copy" id="dkCopy">Copy</button></div>'+
         '</form>'+
       '</div></div>'+
-      '<div class="dk-out" hidden><label class="dk-field"><span>Your request \u2014 copy this and send it</span>'+'<textarea id="dkOut" rows="8" readonly></textarea></label>'+'<button type="button" class="btn dk-copy" id="dkCopy">Copy</button></div>'+'<div id="dkList"></div>'+
+      '<div id="dkList"></div>'+
       '</div>';
   }
 
