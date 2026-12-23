@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-palette="saffron">
+<head>
+<meta charset="utf-8">
+<title>Samvaad</title>
+<meta name="claude:search" content="Samvaad is a reading and revision library for Class 12 humanities: History and Sociology. Each chapter carries full notes, a timeline, map work, NCERT exercise solutions, short and long answer practice and practice questions. Dark neon night look with glowing accents, a globe on the home page and a cinematic three-second intro on each subject page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060a14">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Samvaad">
+<link rel="stylesheet" href="assets/site.css">
+<style>.prose :target,.prose h2[id],.prose h3[id]{scroll-margin-top:96px}
+/* the sticky contents list can grow taller than the screen on long chapters;
+   without this the last entries are unreachable */
+@media (min-width:1000px){.toc{max-height:calc(100vh - 40px);overflow-y:auto;overscroll-behavior:contain}}</style>
+</head>
+<body class="home" data-root="">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a class="mark" href="#home" aria-label="Samvaad home"><span class="mark-glyph" aria-hidden="true">सं</span><span class="mark-name">Samvaad</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#history-12" data-nav="h12">History XII</a>
+    <a href="#sociology-12" data-nav="s12">Sociology XII</a>
+    <a href="#desk" data-nav="desk">Teacher’s desk</a>
+  </nav>
+</header>
+
+<div class="ticker" data-ticker role="region" aria-label="Today's updates">
+  <span class="tk-badge"><i></i>TODAY</span>
+  <div class="tk-view"><div class="tk-track" data-tk-track>
+    <a class="tk-item tk-new" href="#history-12"><span class="tk-ico">✅</span>Class 12 History complete · all 15 chapters live</a><span class="tk-sep">◆</span>
+    <a class="tk-item tk-new" href="#sociology-12"><span class="tk-ico">✅</span>Class 12 Sociology complete · all 15 chapters live</a><span class="tk-sep">◆</span>
+    <a class="tk-item tk-new" href="#history-12-ch1"><span class="tk-ico">🧠</span>Revision mind maps now on every Class 12 chapter</a><span class="tk-sep">◆</span>
+    <a class="tk-item tk-new" href="#history-12-ch16"><span class="tk-ico">✍️</span>800 board-pattern practice questions across Class 12</a><span class="tk-sep">◆</span>
+    <span class="tk-item tk-news"><span class="tk-ico">📢</span>CBSE boards from 16 February 2027 · check your school's date sheet</span><span class="tk-sep">◆</span>
+  </div></div>
+  <button type="button" class="tk-x" data-tk-x aria-label="Hide for today">✕</button>
+</div>
+
+<main id="main"></main>
+
+<footer class="foot"><div class="foot-in">
+  <p class="foot-name">Samvaad · संवाद</p>
+  <p>A quiet place to read, revise and return.</p>
+  <p class="foot-small">Class 12 humanities · written from the current NCERT textbooks.</p>
+  <p class="foot-small">An independent, free library. Not connected with or approved by CBSE, NCERT, any university, any exam board or any school.</p>
+</div></footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/ticker.js"></script>
+<script>
+(function(){
+  "use strict";
+  var LAUNCH = new Date('2026-12-25T00:00:00+05:30');
+  var BOARD  = new Date('2027-02-16T10:30:00+05:30');
+  var DATA = null, CURRENT = 0, main = document.getElementById('main'), loaded = {};
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function counts(k){
+    var live=0, total=0;
+    DATA[k].books.forEach(function(b){ b.chapters.forEach(function(c){ total++; if(c.live) live++; }); });
+    return {live:live, total:total};
+  }
+  function flat(k){
+    var out=[]; DATA[k].books.forEach(function(b){ b.chapters.forEach(function(c){ out.push({c:c, b:b}); }); }); return out;
+  }
+  function sparks(){
+    var o='';
+    for (var i=0;i<14;i++) o += '<i style="--x:'+((i*37)%100)+'%;--y:'+((i*53)%100)+'%;--t:'+(6+(i%5)*2)+'s;--dl:-'+(i%10)+'s"></i>';
+    return '<div class="sp-sparks" aria-hidden="true">'+o+'</div>';
+  }
+  function rerun(src){
+    var s = document.createElement('script'); s.src = src + '?r=' + Date.now(); document.body.appendChild(s);
+  }
+
+  /* ---------------- home ---------------- */
+  function home(){
+    var allLive=0, allTotal=0;
+    Object.keys(DATA).forEach(function(k){ var c=counts(k); allLive+=c.live; allTotal+=c.total; });
+    var now = new Date();
+    var toBoard = Math.ceil((BOARD-now)/864e5);
+    var toOpen  = Math.ceil((LAUNCH-now)/864e5);
+
+    var depts = Object.keys(DATA).map(function(k){
+      var s=DATA[k], c=counts(k);
+      return '<a class="dept-card" href="#'+k+'"><span class="dept-ico" aria-hidden="true">'+s.icon+'</span>'+
+        '<b>'+esc(s.cls)+' '+esc(s.name)+'</b><small>'+esc(s.mood)+'</small>'+
+        '<em>'+c.live+' of '+c.total+' chapters live</em></a>';
+    }).join('');
+
+    return '<section class="hero hero--calm hero--globe">'+
+      '<div class="gl" aria-hidden="true"><canvas class="gl-sky"></canvas></div>'+
+      '<button type="button" class="gl-skip">Skip ›</button>'+
+      '<div class="wrap hero-in">'+
+        '<p class="eyebrow">Class 12 · Humanities</p>'+
+        '<h1 class="hero-title"><span>A quiet place to read,</span><span><em>revise and return.</em></span></h1>'+
+        '<p class="hero-sub">Full chapter notes, timelines, map work, NCERT exercise solutions and practice questions \u2014 written from the current NCERT textbooks.</p>'+
+        '<form class="hero-search" role="search" onsubmit="return false">'+
+          '<span class="sx-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>'+
+          '<label class="sr" for="hq">Search chapters</label>'+
+          '<input id="hq" name="q" type="search" placeholder="Search chapters" autocomplete="off">'+
+          '<button type="submit">Search</button>'+
+        '</form>'+
+        '<p class="sx-pop" aria-label="Popular searches"><span>Popular</span>'+
+          '<a href="#history-12-ch1">Harappan</a><a href="#history-12-ch10">1857</a>'+
+          '<a href="#history-12-ch11">Gandhi</a><a href="#sociology-12-ch5">Inequality</a>'+
+          '<a href="#history-12-ch12">Constitution</a></p>'+
+        '<div id="hits"></div>'+
+      '</div></section>'+
+
+      '<section class="stats"><div class="wrap"><div class="st-row">'+
+        '<a class="st" href="#history-12"><b>'+allLive+'</b><span>chapters live</span></a>'+
+        '<a class="st" href="#home"><b>'+allTotal+'</b><span>chapters planned</span></a>'+
+        '<a class="st" href="#home"><b>'+(toBoard>0?toBoard:0)+'</b><span>days to the boards</span></a>'+
+        '<a class="st" href="#home"><b>'+(toOpen>0?toOpen:'\u2713')+'</b><span>'+(toOpen>0?'days until this opens':'open now')+'</span></a>'+
+      '</div><p class="st-note"><span class="ts-dot" aria-hidden="true"></span>Updated through the week · Free · No sign-up · No data collected</p></div></section>'+
+
+      '<section class="sec sec--alt"><div class="wrap"><div class="sh"><div>'+
+        '<p class="sh-num">01</p><h2>Subjects</h2>'+
+        '<p class="sh-sub">Built chapter by chapter from the NCERT books.</p>'+
+      '</div></div><div class="dept-grid">'+depts+'</div></div></section>'+
+
+      '<section class="sec"><div class="wrap"><div class="sh"><div>'+
+        '<p class="sh-num">02</p><h2>CUET</h2>'+
+        '<p class="sh-sub">Three History chapters were taken out of the board syllabus in the 2022 revision but still turn up in CUET material. They are kept here so nobody sitting CUET is caught short.</p>'+
+      '</div></div>'+
+      '<div class="grid">'+cuetCards()+'</div>'+
+      '<p class="st-note" style="margin-top:18px"><span class="ts-dot" aria-hidden="true"></span>CUET is multiple choice, so these carry MCQ practice rather than the board\u2019s written answers. NTA publishes the 2027 syllabus in January \u2014 it will be checked against this then.</p>'+
+      '</div></section>';
+  }
+
+  function cuetCards(){
+    var out = '';
+    Object.keys(DATA).forEach(function(k){
+      var s = DATA[k], n = 0;
+      s.books.forEach(function(b){
+        b.chapters.forEach(function(c){
+          n++;
+          if (!b.cuet) return;
+          out += '<a class="card card--question" style="--c:#ff9f1c" href="#'+k+'-ch'+n+'">'+
+            '<span class="card-kind">CUET only \u00b7 '+esc(s.cls)+' '+esc(s.name)+'</span>'+
+            '<span class="card-title">'+esc(c.title)+'</span>'+
+            '<span class="card-meta">Removed from the board paper in 2022. Still appears in CUET material.</span>'+
+            '<span class="card-foot"><span>'+(c.live ? 'Ready' : 'Being written')+'</span><span>'+(c.live ? 'Read \u2192' : 'Coming') +'</span></span></a>';
+        });
+      });
+    });
+    return out;
+  }
+
+  /* ---------------- sections (one kind of material, across every chapter) ---------------- */
+  var SECTIONS = [
+    { k:'mindmap', t:'Mind maps',               ico:'\ud83e\udde0', ids:['mind-map','revision-mind-map'],
+      d:'Every chapter\u2019s revision map in one place.' },
+    { k:'ncert',   t:'NCERT solutions',         ico:'\ud83d\udcd8', ids:['ncert-exercise-solutions'],
+      d:'The textbook exercises, answered.' },
+    { k:'map',     t:'Map work',                ico:'\ud83d\uddfa\ufe0f', ids:['map-work','maps'],
+      d:'Every place you must be able to find, marked on the map.' },
+    { k:'image',   t:'Image and data questions', ico:'\ud83d\uddbc\ufe0f', ids:['image-based-questions'],
+      d:'Identify the figures; read the charts.' },
+    { k:'source',  t:'Source and passage questions', ico:'\ud83d\udcdc', ids:['source-based-questions'],
+      d:'Read the extract, then answer from it.' },
+    { k:'mcq',     t:'Multiple choice',          ico:'\u2714\ufe0f', ids:['mcq-questions','cuet-question-bank','cuet-mcq-practice'],
+      d:'Section A practice in the board\u2019s own formats.' },
+    { k:'twomark', t:'2-mark questions',        ico:'\u26a1', ids:['two-mark-questions','assertion-reason-questions'],
+      d:'Section B practice, plus assertion and reason.' },
+    { k:'pyq',     t:'Question bank',           ico:'\u270d\ufe0f', ids:['board-pattern-question-bank','cuet-question-bank','cuet-mcq-practice','practice-questions'],
+      d:'Board-pattern practice, grouped by marks.' }
+  ];
+  function secByKey(k){ for (var i=0;i<SECTIONS.length;i++) if (SECTIONS[i].k===k) return SECTIONS[i]; return null; }
+
+  // pull one <h2 id="..."> block (up to the next <h2>) out of a chapter's html
+  function cut(htmlText, ids){
+    var box = document.createElement('div'); box.innerHTML = htmlText;
+    var out = '';
+    ids.forEach(function(id){
+      var h = box.querySelector('h2[id="'+id+'"]');
+      if (!h) return;
+      var frag = h.outerHTML, n = h.nextElementSibling;
+      while (n && n.tagName !== 'H2'){ frag += n.outerHTML; n = n.nextElementSibling; }
+      out += frag;
+    });
+    return out;
+  }
+
+  function sectionPage(key, k){
+    var s = DATA[key], def = secByKey(k);
+    if (!def) return home();
+    return '<div class="wrap sp-body" style="--c:'+(s.intro.color||'#5ab0ff')+'">'+
+      '<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span>'+
+      '<a href="#'+key+'">'+esc(s.cls)+' '+esc(s.name)+'</a><span>/</span><span>'+esc(def.t)+'</span></nav>'+
+      '<h1 class="ch-title">'+def.ico+' '+esc(def.t)+'</h1>'+
+      '<p class="lede">'+esc(def.d)+' Every chapter of '+esc(s.cls)+' '+esc(s.name)+', in order.</p>'+
+      '<div id="secBody"><div class="sheet"><div class="prose"><p>Gathering this from every chapter\u2026</p></div></div></div>'+
+      '<div class="wrap"><nav class="pn" aria-label="Back"><a class="pn-prev" href="#'+key+'">\u2190 All of '+esc(s.name)+'</a><span></span></nav></div></div>';
+  }
+
+  function loadSection(key, k){
+    // keep each chapter's number with it: flat() rebuilds its objects on every
+    // call, so indexOf against a fresh flat() never matches
+    var def = secByKey(k), rows = [];
+    flat(key).forEach(function(r, i){ if (r.c.live) rows.push({ r:r, n:i+1 }); });
+    Promise.all(rows.map(function(r){
+      var url = 'content/'+key+'/'+r.r.c.slug+'.html';
+      if (loaded[url]) return Promise.resolve(loaded[url]);
+      return fetch(url).then(function(x){ return x.ok ? x.text() : ''; })
+        .then(function(t){ loaded[url]=t; return t; }).catch(function(){ return ''; });
+    })).then(function(texts){
+      var out = '', n = 0;
+      texts.forEach(function(t, i){
+        if (!t) return;
+        var frag = cut(t, def.ids);
+        if (!frag) return;
+        n++;
+        out += '<section class="sec-chunk"><p class="eyebrow">Chapter '+rows[i].n+'</p>'+
+               '<h2 class="sec-chunk-t"><a href="#'+key+'-ch'+rows[i].n+'">'+esc(rows[i].r.c.title)+'</a></h2>'+
+               '<div class="sheet"><div class="prose">'+frag+'</div></div></section>';
+      });
+      var host = document.getElementById('secBody');
+      if (!host) return;
+      host.innerHTML = n ? out : '<div class="sheet"><div class="prose"><p>Nothing here yet for this subject.</p></div></div>';
+      rerun('assets/mindmap.js'); rerun('assets/mapwork.js');
+    });
+  }
+
+  /* ---------------- subject ---------------- */
+  function subject(key){
+    var s = DATA[key], c = counts(key), n = 0, rows = '';
+    s.books.forEach(function(b){
+      rows += '<div class="ch-head"><h2>'+esc(b.title)+' <span class="n">'+b.chapters.length+'</span></h2></div><div class="ch-list">';
+      b.chapters.forEach(function(ch){
+        n++;
+        rows += '<a class="ch-row'+(ch.live?'':' ch-row--soon')+'" href="#'+key+'-ch'+n+'">'+
+          '<span class="ch-n">'+pad(n)+'</span><span class="ch-t">'+esc(ch.title)+'</span>'+
+          '<span class="ch-go">'+(ch.live?'Read \u2192':'Being written')+'</span></a>';
+      });
+      rows += '</div>';
+    });
+    var col = s.intro.color || '#5ab0ff';
+    return '<section class="sp sp--'+esc(s.scene)+'" style="--c:'+col+'">'+
+      '<div class="sp-motif" aria-hidden="true"></div>'+sparks()+
+      '<div class="wrap sp-in">'+
+        '<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span>'+esc(s.cls)+'</span><span>/</span><span>'+esc(s.name)+'</span></nav>'+
+        '<div class="sp-row"><div class="sp-text">'+
+          '<p class="eyebrow">'+esc(s.cls)+' · CBSE</p>'+
+          '<h1>'+esc(s.name)+'</h1>'+
+          '<p class="sp-mood">'+esc(s.mood)+'</p>'+
+          '<p class="lede">'+esc(s.lede)+'</p>'+
+          '<p class="sp-chips"><span>📘 '+c.live+' chapters live</span><span>✏️ '+c.total+' planned</span></p>'+
+        '</div>'+
+        '<div class="scene" data-scene="'+esc(s.scene)+'" data-eras="[]" data-icon="'+esc(s.scene_icon)+'" aria-hidden="true"></div>'+
+        '</div>'+
+        '<p class="sp-fact"><b>'+esc(s.fact_label)+'</b> '+esc(s.fact)+'</p>'+
+      '</div></section>'+
+      '<div class="wrap sp-body" style="--c:'+col+'">'+
+        '<section class="sub-intro" style="--c:'+col+'"><div class="sheet sheet--intro">'+
+          '<p class="eyebrow">About this subject</p>'+
+          '<div class="prose"><p>'+esc(s.intro_text)+'</p></div>'+
+        '</div></section>'+
+        (s.deck ? '<section class="sub-sec"><div class="ch-head"><h2>Chapter slides</h2></div>'+'<a class="deck-card" href="'+esc(s.deck.file)+'" download>'+'<span class="deck-ico" aria-hidden="true">\ud83d\udcd1</span>'+'<span class="deck-txt"><b>'+esc(s.deck.name)+'</b>'+'<small>'+s.deck.slides+' slides \u00b7 PowerPoint \u00b7 every chapter in one deck</small></span>'+'<span class="deck-go">Download \u2193</span></a>'+'<p class="st-note" style="margin-top:14px"><span class="ts-dot" aria-hidden="true"></span>Picture slots were left out \u2014 add images from your own book where you want them.</p>'+'</section>' : '')+
+        '<section class="sub-sec"><div class="ch-head"><h2>Study by section</h2></div>'+'<div class="dept-grid sec-grid">'+SECTIONS.map(function(d){return '<a class="dept-card" href="#'+key+'-sec-'+d.k+'"><span class="dept-ico" aria-hidden="true">'+d.ico+'</span>'+'<b>'+esc(d.t)+'</b><small>'+esc(d.d)+'</small><em>all chapters together</em></a>';}).join('')+'</div></section>'+
+        '<section class="sub-sec chapters">'+rows+'</section>'+
+      '</div>';
+  }
+
+  /* ---------------- teacher's desk ---------------- */
+  var DESK_KINDS = [
+    ['add',    'Add something',    'more questions, a missing topic, extra practice'],
+    ['fix',    'Fix a mistake',    'a wrong fact, a typo, a wrong answer'],
+    ['remove', 'Take something out', 'something that should not be there'],
+    ['other',  'Something else',   'anything that does not fit above']
+  ];
+  function deskPage(){
+    var opts = DESK_KINDS.map(function(k){
+      return '<label class="dk-opt"><input type="radio" name="dkind" value="'+k[0]+'"'+(k[0]==='add'?' checked':'')+'>'+
+        '<span><b>'+esc(k[1])+'</b><small>'+esc(k[2])+'</small></span></label>';
+    }).join('');
+    var subj = Object.keys(DATA).map(function(k){
+      return '<option value="'+esc(k)+'">'+esc(DATA[k].cls)+' '+esc(DATA[k].name)+'</option>';
+    }).join('');
+    return '<div class="wrap sp-body" style="--c:#36e2ff">'+
+      '<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><span>Teacher\u2019s desk</span></nav>'+
+      '<h1 class="ch-title">\ud83e\udea7 Teacher\u2019s desk</h1>'+
+      '<p class="lede">Ask for anything to be added, corrected or taken off the site. '+
+      'Fill this in and it writes the request out properly for you to send across.</p>'+
+      '<div class="sheet"><div class="prose">'+
+        '<form id="dkForm" class="dk-form" onsubmit="return false">'+
+          '<fieldset class="dk-kinds"><legend>What do you need?</legend>'+opts+'</fieldset>'+
+          '<label class="dk-field"><span>Which subject?</span><select id="dkSubj">'+subj+'<option value="">Not sure / whole site</option></select></label>'+
+          '<label class="dk-field"><span>Which chapter? <em>(leave blank if it is not about one chapter)</em></span>'+
+            '<input id="dkCh" type="text" maxlength="90" placeholder="e.g. Bhakti-Sufi Traditions" autocomplete="off"></label>'+
+          '<label class="dk-field"><span>Tell me what you need</span>'+
+            '<textarea id="dkText" rows="5" maxlength="900" placeholder="e.g. Please add more 8-mark questions on the Sufi silsilas."></textarea></label>'+
+          '<button type="button" class="btn dk-send" id="dkSend">Send request</button>'+
+          '<p class="dk-msg" id="dkMsg" role="status"></p>'+
+        '</form>'+
+      '</div></div>'+
+      '<div class="dk-out" hidden><label class="dk-field"><span>Your request \u2014 copy this and send it</span>'+'<textarea id="dkOut" rows="8" readonly></textarea></label>'+'<button type="button" class="btn dk-copy" id="dkCopy">Copy</button></div>'+'<div id="dkList"></div>'+
+      '</div>';
+  }
+
+  function deskWire(){
+    var msg = document.getElementById('dkMsg'), list = document.getElementById('dkList');
+    if (list) list.innerHTML = '';
+    var btn = document.getElementById('dkSend');
+    btn.textContent = 'Prepare my request';
+    btn.addEventListener('click', function(){
+      var text = document.getElementById('dkText').value.trim();
+      if (!text){ msg.textContent = 'Please write what you need first.'; return; }
+      var kindEl = document.querySelector('input[name="dkind"]:checked');
+      var kindLabel = '';
+      DESK_KINDS.forEach(function(k){ if (kindEl && k[0] === kindEl.value) kindLabel = k[1]; });
+      var sel = document.getElementById('dkSubj');
+      var out = 'SAMVAAD REQUEST\n' +
+        kindLabel + '\n' +
+        'Subject: ' + (sel.options[sel.selectedIndex].text || '\u2014') + '\n' +
+        'Chapter: ' + (document.getElementById('dkCh').value.trim() || '\u2014') + '\n\n' + text;
+      var box = document.getElementById('dkOut');
+      box.value = out;
+      box.parentNode.hidden = false;
+      box.focus(); box.select();
+      msg.textContent = 'Ready. Copy it and send it across \u2014 it will be picked up from there.';
+    });
+    var copy = document.getElementById('dkCopy');
+    if (copy) copy.addEventListener('click', function(){
+      var box = document.getElementById('dkOut');
+      box.select();
+      try { document.execCommand('copy'); copy.textContent = 'Copied \u2713'; }
+      catch(e){ copy.textContent = 'Select it and copy'; }
+      setTimeout(function(){ copy.textContent = 'Copy'; }, 2500);
+    });
+  }
+
+  /* ---------------- chapter ---------------- */
+  function chapter(key, n){
+    var s = DATA[key], rec = flat(key)[n-1];
+    if (!rec) return home();
+    var head = '<div class="wrap sp-body" style="--c:'+(s.intro.color||'#5ab0ff')+'">'+
+      '<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#'+key+'">'+esc(s.cls)+' '+esc(s.name)+'</a><span>/</span><span>Chapter '+n+'</span></nav>';
+    if (!rec.c.live){
+      return head+'<h1 class="ch-title">'+esc(rec.c.title)+'</h1>'+
+        '<div class="sheet sheet--intro"><div class="prose"><h2>Being written</h2>'+
+        '<p>This chapter is not up yet. It is being written from the NCERT text, and will carry the same sections as the chapters already live: full notes, NCERT exercise solutions, short and long answer practice and practice questions.</p>'+
+        '</div></div><div class="wrap"><nav class="pn" aria-label="Chapters"><a class="pn-prev" href="#'+key+'">← All chapters</a><span></span></nav></div></div>';
+    }
+    return head+'<h1 class="ch-title">'+esc(rec.c.title)+'</h1>'+
+      '<div id="chBody"><div class="sheet"><div class="prose"><p>Loading the chapter\u2026</p></div></div></div></div>';
+  }
+  function loadChapter(key, slug){
+    var url = 'content/'+key+'/'+slug+'.html';
+    var put = function(t){
+      var h = document.getElementById('chBody');
+      if (h) { h.innerHTML = t; rerun('assets/mindmap.js'); rerun('assets/mapwork.js'); }
+    };
+    if (loaded[url]) return put(loaded[url]);
+    fetch(url).then(function(r){ if(!r.ok) throw 0; return r.text(); })
+      .then(function(t){ loaded[url]=t; put(t); })
+      .catch(function(){ put('<div class="sheet"><div class="prose"><h2>Could not load</h2><p>This chapter did not load. Try again in a moment.</p></div></div>'); });
+  }
+
+  function playIntro(s){
+    if (!s.intro || !s.intro.scene) return;
+    try{
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (sessionStorage.getItem('sv-intro-'+s.intro.slug)) return;
+      sessionStorage.setItem('sv-intro-'+s.intro.slug,'1');
+    }catch(e){}
+    document.body.setAttribute('data-intro', JSON.stringify(s.intro));
+    document.documentElement.classList.add('intro-on');
+    rerun('assets/intro.js');
+  }
+
+  function wireSearch(){
+    var box = document.getElementById('hq'), hits = document.getElementById('hits');
+    if (!box) return;
+    box.addEventListener('input', function(){
+      var q = box.value.trim().toLowerCase(), found = [];
+      if (q) Object.keys(DATA).forEach(function(k){
+        var n = 0;
+        flat(k).forEach(function(r){
+          n++;
+          if (r.c.title.toLowerCase().indexOf(q) > -1 && found.length < 8)
+            found.push('<a class="ch-row" href="#'+k+'-ch'+n+'"><span class="ch-n">'+DATA[k].icon+
+              '</span><span class="ch-t">'+esc(r.c.title)+'</span><span class="ch-go">'+esc(DATA[k].cls)+' '+esc(DATA[k].name)+'</span></a>');
+        });
+      });
+      hits.innerHTML = found.length ? '<div class="ch-list">'+found.join('')+'</div>' : '';
+    });
+  }
+
+  function render(){
+    if (!DATA) return;
+    var h = location.hash.replace(/^#/,'') || 'home';
+    if (h === 'desk'){
+      document.body.className = 'is-chapter';
+      main.innerHTML = deskPage();
+      deskWire();
+      window.scrollTo(0,0);
+      return;
+    }
+    var sm = h.match(/^(.*)-sec-([a-z]+)$/);
+    if (sm && DATA[sm[1]] && secByKey(sm[2])){
+      document.body.className = 'is-chapter';
+      main.innerHTML = sectionPage(sm[1], sm[2]);
+      loadSection(sm[1], sm[2]);
+      window.scrollTo(0,0);
+      return;
+    }
+    var m = h.match(/^(.*)-ch(\d+)$/);
+    var key = m ? m[1] : h, num = m ? parseInt(m[2],10) : 0;
+    if (DATA[key] && num){
+      document.body.className = 'is-chapter';
+      CURRENT = num;
+      main.innerHTML = chapter(key, num);
+      var rec = flat(key)[num-1];
+      if (rec && rec.c.live) loadChapter(key, rec.c.slug);
+    } else if (DATA[key]){
+      document.body.className = 'is-subject';
+      main.innerHTML = subject(key);
+      rerun('assets/scenes.js');
+      playIntro(DATA[key]);
+    } else {
+      document.body.className = 'home';
+      main.innerHTML = home();
+      wireSearch();
+      rerun('assets/globe.js');
+    }
+    window.scrollTo(0,0);
+  }
+
+  fetch('data.json').then(function(r){ return r.json(); }).then(function(d){ DATA = d; render(); })
+    .catch(function(){ main.innerHTML = '<div class="wrap sp-body"><div class="sheet"><div class="prose"><h2>Could not start</h2><p>The chapter list did not load. Reload the page.</p></div></div></div>'; });
+
+  // In-page jumps (table of contents, "back to top"). A bare #section-id is NOT a
+  // route: without this the router would treat it as unknown and render home,
+  // throwing the reader out of the chapter they are reading.
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || !main.contains(a)) return;
+    var id = decodeURIComponent((a.getAttribute('href') || '').slice(1));
+    if (!id || !DATA) return;
+    var m = id.match(/^(.*)-ch(\d+)$/);
+    var sj = id.match(/^(.*)-sec-([a-z]+)$/);
+    if (DATA[id] || (m && DATA[m[1]]) || (sj && DATA[sj[1]])) return;   // a real route: leave it to the router
+    var el = document.getElementById(id);
+    if (!el) return;                                 // unknown: leave it alone
+    e.preventDefault();
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  window.addEventListener('hashchange', render);
+  window.addEventListener('claude:export', function(e){
+    if (!DATA) return;
+    var rows = [];
+    Object.keys(DATA).forEach(function(k){
+      var n = 0;
+      flat(k).forEach(function(r){ n++; rows.push({ Class: DATA[k].cls, Subject: DATA[k].name, Chapter: String(n),
+        Title: r.c.title, Book: r.b.title, Status: r.c.live ? 'Live' : 'Being written', Scope: r.b.cuet ? 'CUET only' : 'Board + CUET' }); });
+    });
+    e.detail.setRows('.ch-list', rows);
+  });
+})();
+</script>
+</body>
+</html>

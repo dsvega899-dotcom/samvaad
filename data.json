@@ -1,0 +1,277 @@
+{
+ "history-12": {
+  "cls": "Class 12",
+  "name": "History",
+  "motif": "timeline",
+  "icon": "🏺",
+  "intro": {
+   "scene": "timeline",
+   "year": -2600,
+   "marks": [
+    [
+     1950,
+     "Constitution in force"
+    ],
+    [
+     1857,
+     "Revolt of 1857"
+    ],
+    [
+     1526,
+     "Mughal empire"
+    ],
+    [
+     -2600,
+     "Harappan cities"
+    ]
+   ],
+   "slug": "c12-history",
+   "name": "Class 12 History",
+   "color": "#c2255c",
+   "icon": "📜"
+  },
+  "intro_text": "Themes in Indian History, read the way the board paper reads it — the source first, then the argument built on it. Twelve themes carry the board exam. Three more are kept here for CUET and marked as such.",
+  "books": [
+   {
+    "title": "Themes in Indian History, Part I",
+    "cuet": false,
+    "chapters": [
+     {
+      "slug": "bricks-beads-and-bones",
+      "title": "Bricks, Beads and Bones — The Harappan Civilisation",
+      "live": true
+     },
+     {
+      "slug": "kings-farmers-and-towns",
+      "title": "Kings, Farmers and Towns — Early States and Economies (c. 600 BCE–600 CE)",
+      "live": true
+     },
+     {
+      "slug": "kinship-caste-and-class",
+      "title": "Kinship, Caste and Class — Early Societies (c. 600 BCE–600 CE)",
+      "live": true
+     },
+     {
+      "slug": "thinkers-beliefs-and-buildings",
+      "title": "Thinkers, Beliefs and Buildings — Cultural Developments (c. 600 BCE–600 CE)",
+      "live": true
+     }
+    ]
+   },
+   {
+    "title": "Themes in Indian History, Part II",
+    "cuet": false,
+    "chapters": [
+     {
+      "slug": "through-the-eyes-of-travellers",
+      "title": "Through the Eyes of Travellers — Perceptions of Society (c. 10th–17th century)",
+      "live": true
+     },
+     {
+      "slug": "bhakti-sufi-traditions",
+      "title": "Bhakti–Sufi Traditions — Changes in Religious Beliefs and Devotional Texts",
+      "live": true
+     },
+     {
+      "slug": "an-imperial-capital-vijayanagara",
+      "title": "An Imperial Capital — Vijayanagara (c. 14th–16th century)",
+      "live": true
+     },
+     {
+      "slug": "peasants-zamindars-and-the-state",
+      "title": "Peasants, Zamindars and the State — Agrarian Society and the Mughal Empire",
+      "live": true
+     }
+    ]
+   },
+   {
+    "title": "Themes in Indian History, Part III",
+    "cuet": false,
+    "chapters": [
+     {
+      "slug": "colonialism-and-the-countryside",
+      "title": "Colonialism and the Countryside — Exploring Official Archives",
+      "live": true
+     },
+     {
+      "slug": "rebels-and-the-raj",
+      "title": "Rebels and the Raj — The Revolt of 1857 and Its Representations",
+      "live": true
+     },
+     {
+      "slug": "mahatma-gandhi-and-the-nationalist-movement",
+      "title": "Mahatma Gandhi and the Nationalist Movement — Civil Disobedience and Beyond",
+      "live": true
+     },
+     {
+      "slug": "framing-the-constitution",
+      "title": "Framing the Constitution — The Beginning of a New Era",
+      "live": true
+     }
+    ]
+   },
+   {
+    "title": "Kept for CUET — not in the board syllabus",
+    "cuet": true,
+    "chapters": [
+     {
+      "slug": "kings-and-chronicles",
+      "title": "Kings and Chronicles — The Mughal Courts",
+      "live": true
+     },
+     {
+      "slug": "colonial-cities",
+      "title": "Colonial Cities — Urbanisation, Planning and Architecture",
+      "live": true
+     },
+     {
+      "slug": "understanding-partition",
+      "title": "Understanding Partition — Politics, Memories, Experiences",
+      "live": true
+     }
+    ]
+   },
+   {
+    "title": "Exam practice",
+    "chapters": [
+     {
+      "slug": "whole-syllabus-question-bank",
+      "title": "Whole-syllabus question bank",
+      "live": true
+     }
+    ]
+   }
+  ],
+  "mood": "Stories of people, places and power through time.",
+  "lede": "Themes in Indian history: from the Harappans to the making of the Constitution.",
+  "fact": "Make a timeline of key dates and revise it every week.",
+  "fact_label": "Study tip",
+  "scene": "network",
+  "scene_icon": "📜",
+  "deck": {
+   "file": "files/Class-12-History-All-Themes.pptx",
+   "name": "Class 12 History — all themes",
+   "slides": 378
+  }
+ },
+ "sociology-12": {
+  "cls": "Class 12",
+  "name": "Sociology",
+  "motif": "network",
+  "icon": "👥",
+  "intro": {
+   "scene": "network",
+   "words": [
+    "Family",
+    "Groups",
+    "Culture",
+    "Change"
+   ],
+   "slug": "c12-sociology",
+   "name": "Class 12 Sociology",
+   "color": "#9c36b5",
+   "icon": "👥"
+  },
+  "intro_text": "India as a structure, and India as something that will not sit still. The first book asks what this society is made of; the second asks what has been happening to it.",
+  "books": [
+   {
+    "title": "Indian Society",
+    "cuet": false,
+    "chapters": [
+     {
+      "slug": "introducing-indian-society",
+      "title": "Introducing Indian Society",
+      "live": true
+     },
+     {
+      "slug": "the-demographic-structure-of-the-indian-society",
+      "title": "The Demographic Structure of the Indian Society",
+      "live": true
+     },
+     {
+      "slug": "social-institutions-continuity-and-change",
+      "title": "Social Institutions: Continuity and Change",
+      "live": true
+     },
+     {
+      "slug": "the-market-as-a-social-institution",
+      "title": "The Market as a Social Institution",
+      "live": true
+     },
+     {
+      "slug": "patterns-of-social-inequality-and-exclusion",
+      "title": "Patterns of Social Inequality and Exclusion",
+      "live": true
+     },
+     {
+      "slug": "the-challenges-of-cultural-diversity",
+      "title": "The Challenges of Cultural Diversity",
+      "live": true
+     },
+     {
+      "slug": "suggestions-for-project-work",
+      "title": "Suggestions for Project Work",
+      "live": true
+     }
+    ]
+   },
+   {
+    "title": "Social Change and Development in India",
+    "cuet": false,
+    "chapters": [
+     {
+      "slug": "structural-change",
+      "title": "Structural Change",
+      "live": true
+     },
+     {
+      "slug": "cultural-change",
+      "title": "Cultural Change",
+      "live": true
+     },
+     {
+      "slug": "the-story-of-indian-democracy",
+      "title": "The Story of Indian Democracy",
+      "live": true
+     },
+     {
+      "slug": "change-and-development-in-rural-society",
+      "title": "Change and Development in Rural Society",
+      "live": true
+     },
+     {
+      "slug": "change-and-development-in-industrial-society",
+      "title": "Change and Development in Industrial Society",
+      "live": true
+     },
+     {
+      "slug": "globalisation-and-social-change",
+      "title": "Globalisation and Social Change",
+      "live": true
+     },
+     {
+      "slug": "mass-media-and-communications",
+      "title": "Mass Media and Communications",
+      "live": true
+     },
+     {
+      "slug": "social-movements",
+      "title": "Social Movements",
+      "live": true
+     }
+    ]
+   }
+  ],
+  "mood": "Society, groups and how they change.",
+  "lede": "Indian society: demography, institutions, inequality, and social change and development.",
+  "fact": "Define each concept and add one example from Indian society.",
+  "fact_label": "Study tip",
+  "scene": "network",
+  "scene_icon": "👥",
+  "deck": {
+   "file": "files/Class-12-Sociology-All-Chapters.pptx",
+   "name": "Class 12 Sociology — all chapters",
+   "slides": 498
+  }
+ }
+}
