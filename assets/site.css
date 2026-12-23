@@ -1774,5 +1774,7 @@ body.is-dhome:has(.th-school) main,body.is-dhome:has(.th-upsc) main,body.is-dhom
 .dk-out textarea{font:400 13.5px/1.6 ui-monospace,monospace}
 
 /* ---- book headings centred (Part I/II/III, Sociology books) ---- */
-.ch-head.bk-head{justify-content:center}
+.ch-head.bk-head{justify-content:center;margin-bottom:22px}
 .ch-head.bk-head h2{justify-content:center;text-align:center}
+/* space above a book heading that follows a chapter list */
+.ch-list + .ch-head.bk-head{margin-top:clamp(40px,6vw,66px)}
