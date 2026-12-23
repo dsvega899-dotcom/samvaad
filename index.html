@@ -235,7 +235,7 @@
   function subject(key){
     var s = DATA[key], c = counts(key), n = 0, rows = '';
     s.books.forEach(function(b){
-      rows += '<div class="ch-head"><h2>'+esc(b.title)+' <span class="n">'+b.chapters.length+'</span></h2></div><div class="ch-list">';
+      rows += '<div class="ch-head bk-head"><h2>'+esc(b.title)+' <span class="n">'+b.chapters.length+'</span></h2></div><div class="ch-list">';
       b.chapters.forEach(function(ch){
         n++;
         rows += '<a class="ch-row'+(ch.live?'':' ch-row--soon')+'" href="#'+key+'-ch'+n+'">'+

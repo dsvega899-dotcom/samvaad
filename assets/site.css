@@ -1772,3 +1772,7 @@ body.is-dhome:has(.th-school) main,body.is-dhome:has(.th-upsc) main,body.is-dhom
 
 .dk-out{margin-top:20px;display:grid;gap:12px;justify-items:start}
 .dk-out textarea{font:400 13.5px/1.6 ui-monospace,monospace}
+
+/* ---- book headings centred (Part I/II/III, Sociology books) ---- */
+.ch-head.bk-head{justify-content:center}
+.ch-head.bk-head h2{justify-content:center;text-align:center}
