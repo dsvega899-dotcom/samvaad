@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Samvaad">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <style>.prose :target,.prose h2[id],.prose h3[id]{scroll-margin-top:96px}
 /* the sticky contents list can grow taller than the screen on long chapters;
    without this the last entries are unreachable */
@@ -272,6 +272,7 @@
   }
 
   /* ---------------- teacher's desk ---------------- */
+  var DESK_WA = '';   // WhatsApp number in full international form, digits only, e.g. 9198XXXXXXXX
   var DESK_KINDS = [
     ['add',    'Add something',    'more questions, a missing topic, extra practice'],
     ['fix',    'Fix a mistake',    'a wrong fact, a typo, a wrong answer'],
@@ -301,42 +302,108 @@
             '<textarea id="dkText" rows="5" maxlength="900" placeholder="e.g. Please add more 8-mark questions on the Sufi silsilas."></textarea></label>'+
           '<button type="button" class="btn dk-send" id="dkSend">Send request</button>'+
           '<p class="dk-msg" id="dkMsg" role="status"></p>'+
-          '<div class="dk-out" hidden><label class="dk-field"><span>Your request \u2014 copy this and send it</span>'+'<textarea id="dkOut" rows="8" readonly></textarea></label>'+'<button type="button" class="btn dk-copy" id="dkCopy">Copy</button></div>'+
         '</form>'+
       '</div></div>'+
       '<div id="dkList"></div>'+
+      '<div class="dk-modal" id="dkModal" hidden role="dialog" aria-modal="true" aria-labelledby="dkModalH">'+
+        '<div class="dk-modal-card">'+
+          '<div class="dk-tick" id="dkTick" aria-hidden="true">\u2713</div>'+
+          '<h2 id="dkModalH">Request ready</h2>'+
+          '<p class="dk-modal-sub" id="dkModalSub">One tap and it reaches me.</p>'+
+          '<textarea id="dkOut" rows="7" readonly aria-label="Your request"></textarea>'+
+          '<div class="dk-modal-btns">'+
+            '<button type="button" class="btn dk-go" id="dkGo">Send it</button>'+
+            '<button type="button" class="btn dk-ghost" id="dkCopy">Copy instead</button>'+
+          '</div>'+
+          '<button type="button" class="dk-close" id="dkClose" aria-label="Close">Close</button>'+
+        '</div>'+
+      '</div>'+
       '</div>';
   }
 
   function deskWire(){
-    var msg = document.getElementById('dkMsg'), list = document.getElementById('dkList');
+    // the page container is animated, and a transformed ancestor makes position:fixed
+    // anchor to it instead of the window - so the popup has to live on <body>.
+    var mainEl = document.getElementById('main');
+    Array.prototype.slice.call(document.querySelectorAll('.dk-modal')).forEach(function(m){
+      if (m.parentNode === document.body) document.body.removeChild(m);
+    });
+    var movable = mainEl ? mainEl.querySelector('.dk-modal') : null;
+    if (movable) document.body.appendChild(movable);
+
+    var msg    = document.getElementById('dkMsg'),
+        modal  = movable || document.getElementById('dkModal'),
+        head   = document.getElementById('dkModalH'),
+        sub    = document.getElementById('dkModalSub'),
+        out    = document.getElementById('dkOut'),
+        go     = document.getElementById('dkGo'),
+        copy   = document.getElementById('dkCopy'),
+        tick   = document.getElementById('dkTick'),
+        list   = document.getElementById('dkList'),
+        lastFocus = null;
     if (list) list.innerHTML = '';
-    var btn = document.getElementById('dkSend');
-    btn.textContent = 'Prepare my request';
-    btn.addEventListener('click', function(){
-      var text = document.getElementById('dkText').value.trim();
-      if (!text){ msg.textContent = 'Please write what you need first.'; return; }
-      var kindEl = document.querySelector('input[name="dkind"]:checked');
-      var kindLabel = '';
+
+    function build(){
+      var kindEl = document.querySelector('input[name="dkind"]:checked'), kindLabel = '';
       DESK_KINDS.forEach(function(k){ if (kindEl && k[0] === kindEl.value) kindLabel = k[1]; });
       var sel = document.getElementById('dkSubj');
-      var out = 'SAMVAAD REQUEST\n' +
-        kindLabel + '\n' +
+      return 'SAMVAAD REQUEST\n' + kindLabel + '\n' +
         'Subject: ' + (sel.options[sel.selectedIndex].text || '\u2014') + '\n' +
-        'Chapter: ' + (document.getElementById('dkCh').value.trim() || '\u2014') + '\n\n' + text;
-      var box = document.getElementById('dkOut');
-      box.value = out;
-      box.parentNode.hidden = false;
-      box.focus(); box.select();
-      msg.textContent = 'Ready. Copy it and send it across \u2014 it will be picked up from there.';
+        'Chapter: ' + (document.getElementById('dkCh').value.trim() || '\u2014') + '\n\n' +
+        document.getElementById('dkText').value.trim();
+    }
+    function open(){
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      tick.className = 'dk-tick';
+      (DESK_WA ? go : copy).focus();
+    }
+    function close(){
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    }
+    function done(title, line){
+      head.textContent = title;
+      sub.textContent = line;
+      tick.className = 'dk-tick is-on';
+      go.hidden = true; copy.hidden = true;
+    }
+
+    document.getElementById('dkSend').addEventListener('click', function(){
+      if (!document.getElementById('dkText').value.trim()){
+        msg.textContent = 'Please write what you need first.'; return;
+      }
+      msg.textContent = '';
+      lastFocus = this;
+      out.value = build();
+      go.hidden = !DESK_WA; copy.hidden = false;
+      head.textContent = 'Request ready';
+      sub.textContent  = DESK_WA ? 'One tap and it reaches me.'
+                                 : 'Copy this and send it to me \u2014 then it is on its way.';
+      go.textContent = 'Send it';
+      copy.textContent = DESK_WA ? 'Copy instead' : 'Copy';
+      open();
     });
-    var copy = document.getElementById('dkCopy');
-    if (copy) copy.addEventListener('click', function(){
-      var box = document.getElementById('dkOut');
-      box.select();
-      try { document.execCommand('copy'); copy.textContent = 'Copied \u2713'; }
-      catch(e){ copy.textContent = 'Select it and copy'; }
-      setTimeout(function(){ copy.textContent = 'Copy'; }, 2500);
+
+    go.addEventListener('click', function(){
+      if (!DESK_WA) return;
+      window.open('https://wa.me/' + DESK_WA + '?text=' + encodeURIComponent(out.value), '_blank', 'noopener');
+      done('Sent \u2713', 'It is with me now. I will make the change and you will see it on the site \u2014 usually by the next day.');
+    });
+
+    copy.addEventListener('click', function(){
+      out.focus(); out.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+      if (ok) done('Copied \u2713', 'Now paste it to me in a message. Once it reaches me I will make the change \u2014 usually by the next day.');
+      else { sub.textContent = 'Select the text above and copy it, then send it to me.'; }
+    });
+
+    document.getElementById('dkClose').addEventListener('click', close);
+    modal.addEventListener('click', function(e){ if (e.target === modal) close(); });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && !modal.hidden) close();
     });
   }
 
